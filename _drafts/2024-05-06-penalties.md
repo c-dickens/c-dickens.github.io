@@ -1,50 +1,10 @@
 ---
-layout: distill
 title:  Who is better at penalties? Men or Women?
 date:   2024-05-07 11:03:16
 description: Comparing the penalty-taking abilities of men and women.
 tags: statistics, sports
 categories: 
-
-authors:
-  - name: Charlie Dickens
-
-# bibliography: 2024-05-06-penalties.bib
-
-
-# Optionally, you can add a table of contents to your post.
-# NOTES:
-#   - make sure that TOC names match the actual section names
-#     for hyperlinks within the post to work correctly.
-#   - we may want to automate TOC generation in the future using
-#     jekyll-toc plugin (https://github.com/toshimaru/jekyll-toc).
-toc:
-  - name: 1. Introduction
-    # if a section has subsections, you can add them as follows:
-    # subsections:
-    #   - name: Example Child Subsection 1
-    #   - name: Example Child Subsection 2
-  - name: 2. Analysis
-  - name: 3. Results
-
-# Below is an example of injecting additional post-specific styles.
-# If you use this post as a template, delete this _styles block.
-_styles: >
-  .fake-img {
-    background: #bbb;
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow: 0 0px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 12px;
-  }
-  .fake-img p {
-    font-family: monospace;
-    color: white;
-    text-align: left;
-    margin: 12px 0;
-    text-align: center;
-    font-size: 16px;
-  }
-
+math: true
 ---
 
 # Analysing Men's and Women's Football Penalties
@@ -99,14 +59,10 @@ it already appears that the general trend of conversion rate approaches that of 
 penalties are included; adding the league data seems to strengthen this trend.
 
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.html path="assets/img/gender_comparison.jpg" title="conversions" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    Conversion rates by gender over time.
-</div>
+<figure>
+  <img src="/assets/img/gender_comparison.jpg" alt="Line chart of penalty conversion rates for men and women for each year">
+  <figcaption>Conversion rates by gender over time.</figcaption>
+</figure>
 
 ### 2.1 Results 1 and 2
 

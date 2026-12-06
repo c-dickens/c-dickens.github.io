@@ -1,34 +1,34 @@
-<!DOCTYPE html>
-<html lang="{{ site.lang }}">
-
-  <!-- Head -->
-  <head>
-  {%- if page.redirect -%}
-    <meta http-equiv="refresh" content="3; url={{ site.baseurl | prepend: site.url }}/" />
-  {%- endif -%}
-  {% include head.html %}
-  </head>
-
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-
-    <!-- Header -->
-    {%- include header.html %}
-
-    <!-- Content -->
-    <div class="container mt-5">
-      {{ content }}
-    </div>
-
-    <!-- Footer -->
-    {%- include footer.html %}
-
-    <!-- JavaScripts -->
-    {% include scripts/jquery.html %}
-    {% include scripts/bootstrap.html %}
-    {% include scripts/masonry.html %}
-    {% include scripts/misc.html %}
-    {% include scripts/mathjax.html %}
-    {% include scripts/analytics.html %}
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  {% seo title=false %}
+  {% feed_meta %}
+  <link rel="icon" href="/assets/img/mountain-svgrepo-com.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  {% if page.math %}
+  <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: 'ams' } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">{{ site.title }}</a>
+    <nav>
+      <a href="/">About</a>
+      <a href="/blog/">Posts</a>
+      <a href="/publications/">Publications</a>
+      <a href="/assets/pdf/cv.pdf">CV</a>
+    </nav>
+  </header>
+  <main>
+    {% if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% if page.date %}<p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>{% endif %}
+    {{ content }}
+  </main>
+  <footer>&copy; {{ site.time | date: "%Y" }} {{ site.title }}</footer>
+</body>
 </html>

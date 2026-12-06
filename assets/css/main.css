@@ -1,0 +1,80 @@
+:root {
+  --text: #222;
+  --muted: #666;
+  --bg: #fff;
+  --line: #e6e6e6;
+  --accent: #7b2cbf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #ddd;
+    --muted: #9a9a9a;
+    --bg: #1c1c1d;
+    --line: #353535;
+    --accent: #c8a2ff;
+  }
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 0 1.25rem;
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+header a { color: var(--text); }
+.brand { font-size: 1.15rem; font-weight: 600; }
+nav { display: flex; gap: 1.25rem; }
+
+main { min-height: 60vh; padding: 2rem 0; }
+footer {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+h1, h2, h3, h4 { margin: 2rem 0 0.75rem; line-height: 1.25; }
+h1 { margin-top: 0; font-size: 1.9rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1rem; }
+.lede { margin: -0.25rem 0 0.5rem; color: var(--muted); font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: 0.9rem; }
+
+img { max-width: 100%; height: auto; }
+.profile { display: block; width: 11rem; margin: 0 0 1rem; border-radius: 6px; }
+@media (min-width: 36rem) {
+  .profile { float: right; margin: 0.3rem 0 1rem 1.5rem; }
+}
+figure { margin: 1.5rem 0; text-align: center; }
+figcaption { color: var(--muted); font-size: 0.9rem; }
+
+/* Wide tables and equations scroll inside the page on a narrow screen. */
+table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+
+code { padding: 0.1em 0.3em; border-radius: 3px; background: var(--line); font-size: 0.9em; }
+pre { overflow-x: auto; padding: 1rem; border-radius: 6px; background: var(--line); }
+pre code { padding: 0; background: none; }
+blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+
+.posts, .pubs { padding: 0; list-style: none; }
+.posts li, .pubs li { margin-bottom: 1.25rem; }
